@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <title>MYTS Verification System</title>
+    <title>MYTS Official Checker</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root { --blue-neon: #00f2ff; --bg-deep: #050a0f; }
@@ -25,15 +25,15 @@
             transition: 0.4s;
         }
         button:hover { box-shadow: 0 0 20px var(--blue-neon); transform: translateY(-2px); }
-        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; }
-        .box { border: 1px solid var(--blue-neon); padding: 30px; border-radius: 20px; background: #08121a; width: 80%; max-width: 350px; }
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 999; }
+        .box { border: 1px solid var(--blue-neon); padding: 30px; border-radius: 20px; background: #08121a; width: 85%; max-width: 350px; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h2>MYTS VERIFIED</h2>
-    <input type="text" id="phone" placeholder="Contoh: 601xxxxxxxx">
+    <input type="text" id="phone" placeholder="Masukkan Nombor">
     <button onclick="check()">SEMAK KESAHIHAN</button>
 </div>
 
@@ -54,12 +54,24 @@
 
             modal.style.display = 'flex';
             if (found) {
-                res.innerHTML = `<h3 style="color:var(--blue-neon);">SAH & DIPERCAYAI</h3><p>NAMA: ${found.name}</p><p>KOD: ${found.code}</p><button onclick="closeModal()" style="margin-top:20px;">TUTUP</button>`;
+                res.innerHTML = `
+                    <h3 style="color:var(--blue-neon); margin-bottom: 20px;">SAH & DIPERCAYAI</h3>
+                    <div style="text-align: left; font-size: 0.9rem; line-height: 1.8;">
+                        <p><strong>NAMA:</strong> ${found.name}</p>
+                        <p><strong>KOD:</strong> ${found.code}</p>
+                        <p><strong>NOMBOR:</strong> ${found.number} ✅</p>
+                    </div>
+                    <button onclick="closeModal()" style="width:100%; padding:15px; background:var(--blue-neon); border:none; border-radius:12px; margin-top:25px; font-weight:bold; cursor:pointer;">TUTUP</button>
+                `;
             } else {
-                res.innerHTML = `<h3 style="color:#ff4444;">TIDAK SAH</h3><p>Nombor tiada dalam pangkalan data.</p><button onclick="closeModal()" style="margin-top:20px;">TUTUP</button>`;
+                res.innerHTML = `
+                    <h3 style="color:#ff4444; margin-bottom: 20px;">TIDAK SAH</h3>
+                    <p>Nombor ${input} tidak dijumpai.</p>
+                    <button onclick="closeModal()" style="width:100%; padding:15px; background:var(--blue-neon); border:none; border-radius:12px; margin-top:25px; font-weight:bold; cursor:pointer;">TUTUP</button>
+                `;
             }
         } catch (e) {
-            alert("Error: Sila pastikan anda menggunakan Live Server.");
+            alert("Error: Sila pastikan anda membuka fail ini melalui Live Server.");
         }
     }
     function closeModal() { document.getElementById('modal').style.display = 'none'; }
