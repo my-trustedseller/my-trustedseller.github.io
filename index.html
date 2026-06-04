@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>MYTS Verification System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue-neon: #00f2ff; --bg-deep: #050a0f; }
+        body { background: var(--bg-deep); color: white; font-family: 'Orbitron', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { 
+            background: rgba(10, 20, 30, 0.8);
+            border: 1px solid var(--blue-neon);
+            padding: 40px; border-radius: 25px; width: 90%; max-width: 400px; 
+            text-align: center; box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+            backdrop-filter: blur(15px);
+        }
+        input { 
+            width: 100%; padding: 15px; margin: 20px 0; background: rgba(0,0,0,0.3); 
+            border: 1px solid var(--blue-neon); color: var(--blue-neon); border-radius: 12px; 
+            text-align: center; box-sizing: border-box; font-size: 16px;
+        }
+        button { 
+            width: 100%; padding: 15px; background: var(--blue-neon); color: #000; 
+            border: none; border-radius: 12px; font-weight: bold; cursor: pointer; 
+            transition: 0.4s;
+        }
+        button:hover { box-shadow: 0 0 20px var(--blue-neon); transform: translateY(-2px); }
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; }
+        .box { border: 1px solid var(--blue-neon); padding: 30px; border-radius: 20px; background: #08121a; width: 80%; max-width: 350px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>MYTS VERIFIED</h2>
+    <input type="text" id="phone" placeholder="Contoh: 601xxxxxxxx">
+    <button onclick="check()">SEMAK KESAHIHAN</button>
+</div>
+
+<div id="modal" class="modal">
+    <div class="box" id="result"></div>
+</div>
+
+<script>
+    async function check() {
+        const input = document.getElementById('phone').value.trim();
+        const res = document.getElementById('result');
+        const modal = document.getElementById('modal');
+        
+        try {
+            const response = await fetch('reseller.json');
+            const data = await response.json();
+            const found = data.find(i => i.number === input);
+
+            modal.style.display = 'flex';
+            if (found) {
+                res.innerHTML = `<h3 style="color:var(--blue-neon);">SAH & DIPERCAYAI</h3><p>NAMA: ${found.name}</p><p>KOD: ${found.code}</p><button onclick="closeModal()" style="margin-top:20px;">TUTUP</button>`;
+            } else {
+                res.innerHTML = `<h3 style="color:#ff4444;">TIDAK SAH</h3><p>Nombor tiada dalam pangkalan data.</p><button onclick="closeModal()" style="margin-top:20px;">TUTUP</button>`;
+            }
+        } catch (e) {
+            alert("Error: Sila pastikan anda menggunakan Live Server.");
+        }
+    }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+</script>
+</body>
+</html>
